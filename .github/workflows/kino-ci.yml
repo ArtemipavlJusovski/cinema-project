@@ -21,5 +21,10 @@ jobs:
         run: node --experimental-strip-types --test tests/demo-booking.test.mjs
       - name: TypeScript validation
         run: npx tsc --noEmit
+      # Public, nonfunctional placeholders allow build validation without real credentials.
+      # This job does NOT verify a live Supabase connection.
       - name: Production build
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-only-placeholder-not-a-credential
         run: npm run build
