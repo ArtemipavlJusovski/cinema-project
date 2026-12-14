@@ -5,3 +5,4 @@ export default function AdminOrdersPage() {
       <p className="text-zinc-300">Раздел ещё не реализован: демонстрационные билеты не сохраняются в базе данных.</p>
     </main>
   );
+}
