@@ -15,7 +15,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-      - run: npm ci
+      # Existing lockfile combines eslint 9 with @eslint/js 10; this is a temporary compatibility flag.
+      - run: npm ci --legacy-peer-deps
       - name: Unit tests
         run: node --experimental-strip-types --test tests/demo-booking.test.mjs
       - name: TypeScript validation
