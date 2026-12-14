@@ -1,17 +1,20 @@
 "use client";
 
 import { use, useState } from "react";
+import { useRouter } from "next/navigation";
+import { DEMO_TICKET_PRICE_EUR, getDemoMovieTitle, parseDemoSessionId } from "@/lib/demo-booking";
 
 interface SessionPageProps {
   params: Promise<{
+    id: string;
     sessionId: string;
   }>;
 }
 
 export default function SessionPage({ params }: SessionPageProps) {
-  const { sessionId } = use(params);
-
-  const [movieId, date, time] = sessionId.split("-");
+  const { id, sessionId } = use(params);
+  const router = useRouter();
+  const session = parseDemoSessionId(sessionId);
 
   const rows = 8;
   const seatsPerRow = 12;
@@ -20,7 +23,15 @@ export default function SessionPage({ params }: SessionPageProps) {
 
   const [selectedSeats, setSelectedSeats] = useState<string[]>([]);
 
-  const occupiedSeats = ["B-5", "B-6", "C-7", "D-4"]; // Пример (позже заменим на БД)
+  const occupiedSeats = ["B-5", "B-6", "C-7", "D-4"]; // Демо: не сохраняются в БД
+
+  if (!session || session.movieId !== id) {
+    return <p className="p-10">Некорректный сеанс. Вернитесь к каталогу фильмов.</p>;
+  }
+
+  const { movieId, date, time } = session;
+  const movieTitle = getDemoMovieTitle(movieId);
+  const total = (selectedSeats.length * DEMO_TICKET_PRICE_EUR).toFixed(2);
 
   const toggleSeat = (seatId: string) => {
     if (occupiedSeats.includes(seatId)) return; // Нельзя выбирать занятые
@@ -37,7 +48,7 @@ export default function SessionPage({ params }: SessionPageProps) {
       <h1 className="text-3xl font-bold mb-2">Выбор мест</h1>
 
       <p className="mb-8 text-lg text-gray-600 dark:text-gray-300">
-        Фильм ID: <b>{movieId}</b> · Дата: <b>{date}</b> · Время: <b>{time}</b>
+        Фильм: <b>{movieTitle}</b> · Дата: <b>{date}</b> · Время: <b>{time}</b>
       </p>
 
       {/* Экран */}
@@ -123,16 +134,21 @@ export default function SessionPage({ params }: SessionPageProps) {
         ) : (
           <p className="font-bold">{selectedSeats.join(", ")}</p>
         )}
+        <p className="mt-3 text-sm text-gray-300">Демонстрационная цена: {DEMO_TICKET_PRICE_EUR} € за место. Итого: {total} €.</p>
+        <p className="mt-1 text-xs text-gray-400">Бронирование пока не сохраняется; оплата не проводится.</p>
         {/* Кнопка подтверждения */}
         <button
           disabled={selectedSeats.length === 0}
           onClick={() => {
             const query = new URLSearchParams({
-              sessionId,
+              movie: movieTitle,
+              date,
+              time,
               seats: selectedSeats.join(","),
+              total,
             });
 
-            window.location.href = `/order/confirm?${query.toString()}`;
+            router.push(`/order/payment?${query.toString()}`);
           }}
           className={`
     mt-6 px-6 py-3 rounded-xl text-white text-lg font-semibold transition

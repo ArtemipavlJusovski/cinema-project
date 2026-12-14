@@ -52,7 +52,7 @@ export default function SuccessPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         email,
-        movieId,
+        movie: movieId,
         date,
         time,
         seats,
@@ -72,9 +72,10 @@ export default function SuccessPage() {
     <div className="min-h-screen flex flex-col items-center justify-center bg-black text-white p-8">
       <div className="max-w-lg w-full bg-zinc-900 p-8 rounded-2xl shadow-xl text-center">
         <h1 className="text-4xl font-bold mb-6 text-green-400 drop-shadow-lg">
-          Покупка успешна! 🎉
+          Демо-билет создан! 🎉
         </h1>
 
+        <p className="text-sm text-yellow-300 mb-4">Это демонстрация. Реальная оплата и сохранение бронирования не выполнялись.</p>
         <p className="text-lg mb-2">
           <b>Фильм:</b> {movieId}
         </p>
@@ -127,7 +128,7 @@ export default function SuccessPage() {
       </div>
 
       {/* СКРЫТЫЙ БИЛЕТ ДЛЯ PDF */}
-      <div id="pdf-ticket" className="hidden">
+      <div id="pdf-ticket" style={{ position: "absolute", left: "-10000px", top: 0 }}>
         <div className="p-8 bg-white text-black rounded-xl w-[600px]">
           <h2 className="text-2xl font-bold mb-4">Ваш билет</h2>
 

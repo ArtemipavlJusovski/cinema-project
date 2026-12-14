@@ -13,12 +13,13 @@ export default function ConfirmPage() {
   const total = params.get("total");
   const method = params.get("method");
 
-  function pay() {
-    const sessionId = Date.now(); // фейковый ID транзакции
+  function confirmDemoOrder() {
+    if (!movie || !date || !time || !seats || !total || !method) return;
 
-    router.push(
-      `/order/success?movie=${movie}&date=${date}&time=${time}&seats=${seats}&total=${total}&method=${method}&session=${sessionId}`
-    );
+    // Идентификатор демонстрации, не реальная транзакция или сохранённая бронь.
+    const sessionId = `DEMO-${Date.now()}`;
+    const query = new URLSearchParams({ movie, date, time, seats, total, method, session: sessionId });
+    router.push(`/order/success?${query.toString()}`);
   }
 
   return (
@@ -47,11 +48,13 @@ export default function ConfirmPage() {
           <b>Оплата:</b> {method}
         </p>
 
+        <p className="mt-6 text-sm text-yellow-300">Демо-режим: оплата не списывается, места не бронируются в базе данных.</p>
         <button
-          onClick={pay}
+          disabled={!movie || !date || !time || !seats || !total || !method}
+          onClick={confirmDemoOrder}
           className="mt-4 w-full py-4 bg-green-600 hover:bg-green-700 rounded-xl text-xl"
         >
-          Оплатить →
+          Подтвердить демо-заказ →
         </button>
       </div>
     </div>
