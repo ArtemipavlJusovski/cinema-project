@@ -1,8 +1,17 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 
 export default function ConfirmPage() {
+  return (
+    <Suspense fallback={<div className="p-8">Загрузка заказа...</div>}>
+      <ConfirmContent />
+    </Suspense>
+  );
+}
+
+function ConfirmContent() {
   const params = useSearchParams();
   const router = useRouter();
 

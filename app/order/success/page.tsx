@@ -1,12 +1,20 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import QRCode from "react-qr-code";
 import jsPDF from "jspdf";
 import html2canvas from "html2canvas";
 
 export default function SuccessPage() {
+  return (
+    <Suspense fallback={<div className="p-8">Загрузка билета...</div>}>
+      <SuccessContent />
+    </Suspense>
+  );
+}
+
+function SuccessContent() {
   const params = useSearchParams();
 
   const movieId = params.get("movie");
