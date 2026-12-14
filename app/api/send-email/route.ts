@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     const seats = read("seats");
     const total = read("total");
 
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: "Valid email is required" }, { status: 400 });
     }
     if (!movie || !date || !time || !seats || !total) {
