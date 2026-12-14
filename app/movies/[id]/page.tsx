@@ -1,7 +1,15 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
-const movies = [
+interface DemoMovie {
+  id: string;
+  title: string;
+  description: string;
+  posterUrl: string;
+  sessions: Record<string, string[]>;
+}
+
+const movies: DemoMovie[] = [
   {
     id: "1",
     title: "Интерстеллар",
