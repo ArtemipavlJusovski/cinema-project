@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "../../../../lib/supabase";
-import AddSession from "./add-session"; // корректный путь
+import AddSession from "../AddSessions";
 
 interface Session {
   id: string;

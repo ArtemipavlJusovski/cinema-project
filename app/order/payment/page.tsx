@@ -1,9 +1,17 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
 export default function PaymentPage() {
+  return (
+    <Suspense fallback={<div className="p-8">Загрузка оплаты...</div>}>
+      <PaymentContent />
+    </Suspense>
+  );
+}
+
+function PaymentContent() {
   const router = useRouter();
   const params = useSearchParams();
   const [method, setMethod] = useState("");
@@ -20,16 +28,22 @@ export default function PaymentPage() {
       return;
     }
 
-    router.push(
-      `/order/confirm?movie=${movie}&date=${date}&time=${time}&seats=${seats}&total=${total}&method=${method}`
-    );
+    if (!movie || !date || !time || !seats || !total) {
+      alert("Данные сеанса неполные. Начните выбор билета заново.");
+      return;
+    }
+
+    const query = new URLSearchParams({ movie, date, time, seats, total, method });
+    router.push(`/order/confirm?${query.toString()}`);
   }
 
   return (
     <div className="min-h-screen bg-black text-white flex flex-col items-center p-8">
-      <h1 className="text-4xl font-bold mb-8">Выберите способ оплаты</h1>
+      <h1 className="text-4xl font-bold mb-8">Демонстрационный способ оплаты</h1>
 
       <div className="bg-zinc-900 p-8 rounded-2xl w-full max-w-lg space-y-6">
+        <p className="text-sm text-yellow-300">Реальные платежи не обрабатываются. Это демонстрация оформления билета.</p>
+        <p className="text-sm text-zinc-300">Фильм: {movie ?? "—"} · Места: {seats ?? "—"} · Итого: {total ?? "—"} €</p>
         <label className="flex items-center gap-3 cursor-pointer">
           <input
             type="radio"
