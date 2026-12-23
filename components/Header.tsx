@@ -11,11 +11,11 @@ export default function Header() {
     <>
       <header className="fixed top-0 left-0 right-0 h-16 bg-black/80 backdrop-blur z-50 flex items-center justify-between px-6">
         <Link href="/" className="text-xl font-bold text-red-500">
-          Apollo Cinema
+          KINO
         </Link>
 
         <button
-          onClick={() => setMenuOpen(true)}
+          aria-label="Открыть меню" onClick={() => setMenuOpen(true)}
           className="text-2xl hover:text-red-500"
         >
           ☰

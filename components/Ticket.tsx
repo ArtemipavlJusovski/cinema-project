@@ -1,0 +1,10 @@
+'use client';
+import {useRef,useState} from 'react';
+import QRCode from 'react-qr-code';
+import type {Booking} from '@/lib/kino-db.mjs';
+import Link from 'next/link';
+export default function Ticket({booking}:{booking:Booking}){
+ const ticket=useRef<HTMLDivElement>(null);const [error,setError]=useState('');const [busy,setBusy]=useState(false);
+ async function pdf(){if(!ticket.current)return;setBusy(true);try{const [{default:html2canvas},{default:jsPDF}]=await Promise.all([import('html2canvas'),import('jspdf')]);const canvas=await html2canvas(ticket.current,{backgroundColor:'#ffffff',scale:2});const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});const width=180;const height=width*canvas.height/canvas.width;doc.addImage(canvas.toDataURL('image/png'),'PNG',15,15,width,height);doc.save('KINO-'+booking.id+'.pdf')}catch{setError('Не удалось создать PDF. Попробуйте снова.')}finally{setBusy(false)}}
+ return <section className="max-w-lg mx-auto"><h1 className="kino-heading text-center">Бронирование подтверждено</h1><div ref={ticket} style={{background:'#fff',color:'#111827',padding:'24px',borderRadius:'16px',fontFamily:'Arial,sans-serif'}}><p style={{fontWeight:700,color:'#b91c1c'}}>KINO · ДЕМО-БИЛЕТ</p><h2 style={{fontSize:'25px',fontWeight:700,margin:'12px 0'}}>{booking.title}</h2><p>{booking.date} · {booking.time}</p><p>Места: {booking.seats.join(', ')}</p><p>Сумма: {(booking.total_cents/100).toFixed(2)} €</p><p style={{marginTop:'8px'}}>Реального платежа нет.</p><div style={{margin:'20px auto',width:144}}><QRCode value={'KINO:'+booking.id} size={144}/></div><p style={{fontSize:12,overflowWrap:'anywhere'}}>Номер: {booking.id}</p></div><button className="kino-button w-full mt-5" disabled={busy} onClick={pdf}>{busy?'Создаём PDF…':'Скачать PDF'}</button>{error&&<p role="alert">{error}</p>}<p className="kino-muted text-sm mt-4">Отправка электронной почты отключена в учебном режиме.</p><Link className="block text-center mt-4" href="/movies">К фильмам</Link></section>
+}
