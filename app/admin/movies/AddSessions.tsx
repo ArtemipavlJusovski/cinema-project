@@ -1,66 +1,7 @@
-// app/admin/movies/[id]/add-session.tsx
-"use client";
-
-import { useState } from "react";
-import { supabase } from "../../../../lib/supabase";
-
-interface Props {
-  movieId: string;
-  onSessionAdded: () => void;
-}
-
-export default function AddSession({ movieId, onSessionAdded }: Props) {
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function handleAdd() {
-    setLoading(true);
-    setError(null);
-
-    const { error } = await supabase.from("sessions").insert([
-      {
-        movie_id: movieId,
-        date,
-        time,
-      },
-    ]);
-
-    if (error) {
-      setError(error.message);
-    } else {
-      setDate("");
-      setTime("");
-      onSessionAdded(); // вызываем обновление списка сеансов
-    }
-
-    setLoading(false);
-  }
-
-  return (
-    <div className="mb-5">
-      <h3 className="text-xl font-semibold mb-2">Добавить сеанс</h3>
-      {error && <div className="text-red-500 mb-2">{error}</div>}
-      <input
-        type="date"
-        value={date}
-        onChange={(e) => setDate(e.target.value)}
-        className="border rounded p-1 mr-2"
-      />
-      <input
-        type="time"
-        value={time}
-        onChange={(e) => setTime(e.target.value)}
-        className="border rounded p-1 mr-2"
-      />
-      <button
-        onClick={handleAdd}
-        disabled={loading || !date || !time}
-        className="bg-blue-500 text-white px-3 py-1 rounded"
-      >
-        {loading ? "Добавляем..." : "Добавить"}
-      </button>
-    </div>
-  );
+'use client';
+import {useState} from 'react';
+import {useRouter} from 'next/navigation';
+export default function AddSession({movieId}:{movieId:string}){
+ const router=useRouter();const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);
+ return <form className="kino-card space-y-3 max-w-xl" onSubmit={async e=>{e.preventDefault();const f=new FormData(e.currentTarget);setBusy(true);setMessage('');try{const r=await fetch('/api/admin/catalog',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:'session',movieId,date:f.get('date'),time:f.get('time'),priceCents:Math.round(Number(f.get('price'))*100)})});const data=await r.json();if(!r.ok)throw new Error(data.error);setMessage('Сеанс добавлен');router.refresh()}catch(e){setMessage(e instanceof Error?e.message:'Ошибка')}finally{setBusy(false)}}}><h2 className="text-xl font-bold">Добавить сеанс</h2><label className="block">Дата<input className="kino-input" type="date" name="date" required/></label><label className="block">Время<input className="kino-input" type="time" name="time" required/></label><label className="block">Цена (€)<input className="kino-input" type="number" name="price" min="1" max="500" step=".01" defaultValue="8.50" required/></label><button className="kino-button" disabled={busy}>Добавить сеанс</button><p role="status">{message}</p></form>
 }

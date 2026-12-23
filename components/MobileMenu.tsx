@@ -44,11 +44,11 @@ export default function MobileMenu({ open, onClose }: Props) {
             </Link>
 
             <Link
-              href="/order"
+              href="/movies"
               onClick={onClose}
               className="hover:text-red-500"
             >
-              🛒 Корзина
+              🎟 Купить билет
             </Link>
 
             <Link
@@ -56,13 +56,13 @@ export default function MobileMenu({ open, onClose }: Props) {
               onClick={onClose}
               className="hover:text-red-500"
             >
-              👤 Профиль
+              👤 Мои билеты
             </Link>
-          </nav>
+          <Link href="/admin" onClick={onClose}>Администрирование</Link></nav>
 
           {/* Низ */}
           <div className="mt-auto text-sm text-zinc-400">
-            © 2025 Apollo Cinema
+            KINO · учебный проект
           </div>
         </div>
       </div>

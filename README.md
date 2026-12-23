@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KINO — учебный кинотеатр / õppeprojekt
 
-## Getting Started
+Рабочий локальный MVP бронирования билетов. Next.js 16, React, TypeScript, SQLite (Node.js 24). Проект предназначен для учебной защиты, не для коммерческого использования. Платежи демонстрационные, деньги не списываются.
 
-First, run the development server:
+## Запуск
+1. Установить Node.js 24 LTS и выполнить `npm ci --legacy-peer-deps`.
+2. Выполнить `npm run build -- --webpack`.
+3. Установить пароль администратора в окружении и запустить сайт локально:
+   - Bash: `ADMIN_PASSWORD='<свой пароль>' npm start -- --hostname 127.0.0.1`
+   - PowerShell: `$env:ADMIN_PASSWORD='<свой пароль>'; npm start -- --hostname 127.0.0.1`
+4. Открыть http://127.0.0.1:3000. Административная панель: http://127.0.0.1:3000/admin.
 
+При первом запуске база `.kino-data/kino.sqlite` создаётся автоматически с тремя фильмами и сеансами на три следующих дня. Для новой демонстрации можно указать новый путь через `KINO_DB_PATH`; не удаляйте существующую базу. Добавлять новые фильмы и сеансы можно через защищённую админку. Сумма считается сервером, а SQLite транзакция с уникальным ключом (сеанс, место) не допускает двойное бронирование. Билеты хранятся на сервере; список своих билетов хранит только ID в браузере.
+
+## Проверка
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+node --test tests/unit.test.mjs
+npm run build -- --webpack
+npm install --no-save --package-lock=false --legacy-peer-deps playwright-core@1.66.1
+npx playwright-core install chromium
+bash tests/run-local.sh
 ```
+Для `run-local.sh` требуется Bash (Linux/macOS/WSL или Git Bash), свободный порт 3100. Тест использует временную изолированную базу. CI выполняет те же проверки на GitHub Actions.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Ограничения
+- Демонстрационная оплата, реального платёжного провайдера нет.
+- QR содержит идентификатор брони, не является пропуском в настоящий кинотеатр.
+- PDF создаётся в браузере; внешний почтовый сервис отключён.
+- Локальная SQLite заменяет незавершённую интеграцию Supabase; это отдельный учебный вариант, существующая внешняя база не изменялась. Аккаунтов клиентов нет, список билетов относится к браузеру.
+- Админка предназначена для локального запуска (пароль из переменной окружения, подписанная HttpOnly cookie); для публичного размещения нужны HTTPS, ограничение попыток входа, поддерживаемая версия зависимостей, постоянный диск, полноценное управление правами и отдельная проверка безопасности. Не размещайте это демо в открытом доступе без этих мер.
+- Язык интерфейса сохранён русский. Эстонские материалы защиты — в [DEFENSE_ET.md](DEFENSE_ET.md).

@@ -5,18 +5,18 @@ export default function HomePage() {
     <main className="bg-black text-white">
       {/* HERO */}
       <section
-        className="h-screen bg-cover bg-center relative"
-        style={{ backgroundImage: "url('/posters/hero.jpg')" }}
+        className="min-h-[65vh] bg-cover bg-center relative"
+        style={{ backgroundImage: "url('/posters/main-bg.jpg')" }}
       >
         <div className="absolute inset-0 bg-black/70" />
 
-        <div className="relative z-10 h-full flex flex-col justify-center items-center text-center px-6">
+        <div className="relative z-10 min-h-[65vh] flex flex-col justify-center items-center text-center px-6">
           <h1 className="text-6xl font-extrabold mb-6">
             Твой кинотеатр онлайн
           </h1>
 
           <p className="text-xl max-w-2xl text-gray-300">
-            Лучшие фильмы, удобный выбор мест и быстрая оплата — всё в одном
+            Лучшие фильмы, удобный выбор мест и демонстрационная оплата — всё в одном
             месте
           </p>
 
@@ -46,7 +46,7 @@ export default function HomePage() {
           />
           <Feature
             title="⚡ Быстро и просто"
-            text="Фейковая оплата без заморочек"
+            text="Учебная оплата без реальных платежей"
           />
         </div>
       </section>
