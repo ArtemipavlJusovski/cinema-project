@@ -2,27 +2,20 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
+import { confirmationPath } from "@/lib/order-payment";
 
 export default function PaymentPage() {
   const router = useRouter();
   const params = useSearchParams();
   const [method, setMethod] = useState("");
 
-  const movie = params.get("movie");
-  const date = params.get("date");
-  const time = params.get("time");
-  const seats = params.get("seats");
-  const total = params.get("total");
-
   function continueToConfirm() {
-    if (!method) {
+    const path = confirmationPath(new URLSearchParams(params.toString()), method);
+    if (!path) {
       alert("Выберите способ оплаты!");
       return;
     }
-
-    router.push(
-      `/order/confirm?movie=${movie}&date=${date}&time=${time}&seats=${seats}&total=${total}&method=${method}`
-    );
+    router.push(path);
   }
 
   return (

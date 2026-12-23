@@ -1,0 +1,59 @@
+Local execution 2026-12-23, Node v24.24.0, Next.js 16.0.4, Chromium
+(node:14) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///<local-project>/lib/order-payment.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <local-project>/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ no or unsupported payment method is rejected (1.133028ms)
+✔ payment card preserves booking parameters (0.418421ms)
+✔ payment paypal preserves booking parameters (0.14782ms)
+✔ payment apple preserves booking parameters (0.121791ms)
+✔ missing order fields do not become literal null (0.125332ms)
+✔ static movie ids are unique and records complete (0.537625ms)
+✔ static slot times and dates are valid and unique (0.315505ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 280.730548
+ℹ start of coverage report
+ℹ -------------------------------------------------------------------
+ℹ file               | line % | branch % | funcs % | uncovered lines
+ℹ -------------------------------------------------------------------
+ℹ app                |        |          |         | 
+ℹ  data              |        |          |         | 
+ℹ   movies.ts        | 100.00 |   100.00 |  100.00 | 
+ℹ lib                |        |          |         | 
+ℹ  order-payment.ts  | 100.00 |   100.00 |  100.00 | 
+ℹ -------------------------------------------------------------------
+ℹ all files          | 100.00 |   100.00 |  100.00 | 
+ℹ -------------------------------------------------------------------
+ℹ end of coverage report
+✔ email endpoint rejects a missing email with 400 (53.402688ms)
+✔ email endpoint rejects empty email with 400 (15.61547ms)
+✔ malformed email JSON fails without sending any email (16.818884ms)
+✔ local admin endpoint rejects incorrect test password (1063.607012ms)
+✔ local admin endpoint accepts configured dummy password (15.580289ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1319.583602
+✔ home links to real movie catalogue (13036.787492ms)
+✔ payment requires a selected method (1562.463411ms)
+✔ payment card leads to confirmation and preserves order (1425.221229ms)
+✔ payment paypal leads to confirmation and preserves order (1027.95766ms)
+✔ payment apple leads to confirmation and preserves order (1028.387382ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18603.316671
